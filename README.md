@@ -1,0 +1,30 @@
+# FileDetective 🔎
+
+A simple Python tool for scanning files and detecting duplicates.
+
+## Features
+
+- Find files by extension (.txt, .py, .bat, etc.)
+- Find duplicate filenames.
+- Detect duplicate files by comparing their contents.
+- Simple command-line interface.
+
+## Requirements
+
+- Python 3
+
+## Usage
+python filedetect.py
+
+Choose an option from the menu and follow the instructions.
+
+## Project Structure
+
+FileDetective/
+├── file.txt          # Test file
+├── filedetect.py     # Main program
+└── filetwo.txt       # Test file
+
+## License
+
+Free to use and modify.
