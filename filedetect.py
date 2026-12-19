@@ -3,7 +3,8 @@ choices = [
 "1. find files by extension",
 "2. find duplicate filenames",
 "3. find duplicate files",
-"4. exit"
+"4. exit",
+"5. empty file detector"
 ]
 while True:
     for choice in choices:
@@ -54,6 +55,24 @@ while True:
         print()
     elif user_choice == "4":
         break
+    elif user_choice == "5":
+        a = 0
+        files_content = []
+        files_names = []
+        print("scanning files...")
+        dirs_and_files = os.listdir(".")
+        if ".git" in dirs_and_files:
+            dirs_and_files.remove(".git")
+        for file in dirs_and_files:
+            with open(file, "r") as filee:
+                files_content.append(filee.read())
+                files_names.append(file)
+        for content in files_content:
+            if len(content) == 0:
+                print(f"{files_names[a]} is empty")
+            else:
+                print(f"{files_names[a]} is not empty")
+        a += 1
     else:
         print("invalid choice...\n")
 
