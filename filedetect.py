@@ -1,10 +1,12 @@
 import os
+# no comments because that just wastes your time, or does it?
 choices = [
 "1. find files by extension",
 "2. find duplicate filenames",
 "3. find duplicate files",
 "4. exit",
-"5. empty file detector"
+"5. empty file detector",
+"6. search files by name"
 ]
 while True:
     for choice in choices:
@@ -59,16 +61,35 @@ while True:
         a = 0
         files_content = []
         print("scanning files...")
-        dirs_and_files = [f for f in os.listdir(".") if os.path.isfile(f)]
-        for file in dirs_and_files:
+        files = [f for f in os.listdir(".") if os.path.isfile(f)]
+        for file in files:
             with open(file, "r") as filee:
                 files_content.append(filee.read())
         for content in files_content:
             if len(content) == 0:
-                print(f"{dirs_and_files[a]} is empty")
+                print(f"{files[a]} is empty")
             else:
-                print(f"{dirs_and_files[a]} is not empty")
+                print(f"{files[a]} is not empty")
             a += 1
+        print()
+    elif user_choice == "6":
+        user_search_input = input("search: ").lower()
+        if user_search_input.strip() != "":
+            print("scanning files...")
+            files = [f for f in os.listdir(".") if os.path.isfile(f)]
+            files_found = []
+            for file in files:
+                if user_search_input in file.lower():
+                    files_found.append(file)
+            if len(files_found) < 1:
+                print("no files found... \n")
+            else:
+                print("files found:")
+                for file in files_found:
+                    print(file)
+        else:
+            print("you left the search input blank...\n")
+        print()
     else:
         print("invalid choice...\n")
 
