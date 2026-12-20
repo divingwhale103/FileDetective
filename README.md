@@ -24,10 +24,11 @@ Choose an option from the menu and follow the instructions.
 ## Project Structure
 
 FileDetective/
+├── empty.txt         # Test file
 ├── file.txt          # Test file
 ├── filedetect.py     # Main program
-└── filetwo.txt       # Test file
-└── empty.txt         # Test file
+├── filetwo.txt       # Test file
+└── README.md          # Documentation
 
 ## License
 
