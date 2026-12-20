@@ -6,7 +6,8 @@ choices = [
 "3. find duplicate files",
 "4. exit",
 "5. empty file detector",
-"6. search files by name"
+"6. search files by name",
+"7. search text inside files with your extension"
 ]
 while True:
     for choice in choices:
@@ -90,6 +91,38 @@ while True:
         else:
             print("you left the search input blank...\n")
         print()
+    elif user_choice == "7":
+        files_content = []
+        files_found = []
+        files_names = []
+        new_files = []
+        i = 0 # counter
+        user_search_input = input("search: ").lower()
+        ext = input("your extension (leave blank for no extension, only type the extension, no need for the dot): ").lower()
+        if user_search_input.strip() != "":
+            print("scanning files...")
+            files = [f for f in os.listdir(".") if os.path.isfile(f)]
+            for file in files:
+                if file.endswith(f"{ext}"):
+                    new_files.append(file)
+            files = new_files.copy()
+            for file in files:
+                files_names.append(file)
+                with open(file, "r") as filee:
+                    files_content.append(filee.read().lower())
+            for content in files_content:
+                if user_search_input in content:
+                    files_found.append(files_names[i])
+                i += 1
+            if len(files_found) < 1:
+                print("no files found...\n")
+            else:
+                print("files found: ")
+                for file in files_found:
+                    print(file)
+            print()
+        else:
+            print("you typed a blank input")
     else:
         print("invalid choice...\n")
 
