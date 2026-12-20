@@ -32,4 +32,4 @@ FileDetective/
 
 ## License
 
-Free to use and modify.
+Free to use and modify. Just give credits.
