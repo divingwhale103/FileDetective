@@ -17,7 +17,8 @@ while True:
         files_found = []
         ext = input("your extension: (example: py, bat, cpp, c, js, txt): ")
         print("scanning files...")
-        for file in os.listdir("."):
+        files = [f for f in os.listdir(".") if os.path.isfile(f)]
+        for file in files:
             if file.endswith(f".{ext}"):
                 files_found.append(file)
         if len(files_found) < 1:
@@ -30,8 +31,9 @@ while True:
     elif user_choice == "2":
         files = []
         print("scanning files...")
-        for file in os.listdir("."):
-            if os.listdir(".").count(file) > 1:
+        filess = [f for f in os.listdir(".") if os.path.isfile(f)]
+        for file in filess:
+            if filess.count(file) > 1:
                 files.append(file)
         if len(files) < 1:
             print(f"no duplicate filenames found...\n")
@@ -44,7 +46,8 @@ while True:
         files_content = []
         files_names = []
         print("scanning files and their contents...")
-        for file in os.listdir("."):
+        files = [f for f in os.listdir(".") if os.path.isfile(f)]
+        for file in files:
             with open(file, "r") as filee:
                 files_content.append(filee.read())
                 files_names.append(file)
@@ -98,12 +101,15 @@ while True:
         new_files = []
         i = 0 # counter
         user_search_input = input("search: ").lower()
-        ext = input("your extension (leave blank for no extension, only type the extension, no need for the dot): ").lower()
+        ext = input("your extension (type none for no extension, only type the extension, no need for the dot): ").lower().strip()
         if user_search_input.strip() != "":
             print("scanning files...")
             files = [f for f in os.listdir(".") if os.path.isfile(f)]
             for file in files:
-                if file.endswith(f"{ext}"):
+                if ext == "none":
+                    if "." not in file:
+                        new_files.append(file)
+                elif file.endswith("." + ext):
                     new_files.append(file)
             files = new_files.copy()
             for file in files:
@@ -125,4 +131,3 @@ while True:
             print("you typed a blank input")
     else:
         print("invalid choice...\n")
-
