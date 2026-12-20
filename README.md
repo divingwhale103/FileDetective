@@ -24,6 +24,7 @@ FileDetective/
 ├── file.txt          # Test file
 ├── filedetect.py     # Main program
 └── filetwo.txt       # Test file
+└── empty.txt         # Test file
 
 ## License
 
