@@ -28,7 +28,8 @@ FileDetective/
 ├── file.txt          # Test file
 ├── filedetect.py     # Main program
 ├── filetwo.txt       # Test file
-└── README.md          # Documentation
+├── noextension       # Test file
+└── README.md         # Documentation
 
 ## License
 
