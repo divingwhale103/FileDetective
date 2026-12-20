@@ -1,5 +1,5 @@
 import os
-# no comments because that just wastes your time, or does it?
+# no comments because that just wastes your time, or does it? anyways all credits to divingwhale103 on github
 choices = [
 "1. find files by extension",
 "2. find duplicate filenames",
