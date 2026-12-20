@@ -14,7 +14,10 @@ A simple Python tool for scanning files and detecting duplicates.
 - Python 3
 
 ## Usage
-python filedetect.py
+
+To install, click code and download zip on github.
+
+The command: python filedetect.py
 
 Choose an option from the menu and follow the instructions.
 
