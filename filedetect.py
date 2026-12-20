@@ -58,21 +58,17 @@ while True:
     elif user_choice == "5":
         a = 0
         files_content = []
-        files_names = []
         print("scanning files...")
-        dirs_and_files = os.listdir(".")
-        if ".git" in dirs_and_files:
-            dirs_and_files.remove(".git")
+        dirs_and_files = [f for f in os.listdir(".") if os.path.isfile(f)]
         for file in dirs_and_files:
             with open(file, "r") as filee:
                 files_content.append(filee.read())
-                files_names.append(file)
         for content in files_content:
             if len(content) == 0:
-                print(f"{files_names[a]} is empty")
+                print(f"{dirs_and_files[a]} is empty")
             else:
-                print(f"{files_names[a]} is not empty")
-        a += 1
+                print(f"{dirs_and_files[a]} is not empty")
+            a += 1
     else:
         print("invalid choice...\n")
 
